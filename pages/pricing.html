@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - AI QR Gen</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+    .pricing-card {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+    }
+    .pricing-card.popular {
+      background: rgba(13, 148, 136, 0.1);
+      border-color: var(--secondary-color);
+      transform: scale(1.05);
+    }
+    .pricing-card.popular:hover {
+      transform: scale(1.05) translateY(-10px);
+    }
+    .price-badge {
+      background: var(--brand-gradient);
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .price {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .price span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .pricing-features {
+      list-style: none;
+      margin: 2rem 0;
+      text-align: left;
+    }
+    .pricing-features li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-muted);
+    }
+    .pricing-features li i {
+      color: var(--risk-low);
+    }
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+      .pricing-card.popular:hover {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html" style="color: var(--secondary-color);">Pricing</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="generate.html">Generate QR</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Login</a>
+      <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="container gs-reveal">
+    <div class="text-center" style="margin-top: 2rem;">
+      <h1 style="font-size: 3rem; margin-bottom: 1rem;">Simple, Transparent Pricing</h1>
+      <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">Choose the plan that best fits your business needs. Upgrade, downgrade, or cancel at any time.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter Plan -->
+      <div class="glass-panel pricing-card">
+        <h3>Starter</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <p class="text-muted">Perfect for individuals</p>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> 5 Dynamic QR Codes</li>
+          <li><i class="fa-solid fa-check"></i> Standard Analytics</li>
+          <li><i class="fa-solid fa-check"></i> Basic Customization</li>
+          <li><i class="fa-solid fa-xmark" style="color: var(--risk-high);"></i> API Access</li>
+        </ul>
+        <a href="register.html" class="btn btn-outline" style="width: 100%;">Get Started</a>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="glass-panel pricing-card popular">
+        <div class="price-badge">MOST POPULAR</div>
+        <h3>Professional</h3>
+        <div class="price">$29<span>/mo</span></div>
+        <p class="text-muted">Best for growing businesses</p>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> Unlimited Dynamic Codes</li>
+          <li><i class="fa-solid fa-check"></i> Advanced Analytics & Exports</li>
+          <li><i class="fa-solid fa-check"></i> Full Branding & Logos</li>
+          <li><i class="fa-solid fa-check"></i> Priority Support</li>
+        </ul>
+        <a href="register.html" class="btn btn-primary" style="width: 100%;">Start Free Trial</a>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="glass-panel pricing-card">
+        <h3>Enterprise</h3>
+        <div class="price">$99<span>/mo</span></div>
+        <p class="text-muted">For large-scale operations</p>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> Everything in Professional</li>
+          <li><i class="fa-solid fa-check"></i> Full API Access</li>
+          <li><i class="fa-solid fa-check"></i> Custom Domains</li>
+          <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width: 100%;">Contact Sales</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container" style="padding: 0; margin-bottom: 0;">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+          <p>A fully functional, production-ready AI QR Code Generator. Create, track, and manage your dynamic links effortlessly.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
+            <li><a href="features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
+            <li><a href="pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
+            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Key Features</h3>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Real-time Analytics</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Dynamic QR Generation</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Custom Brand Colors</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 AI QR Code Generator Project. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - AI QR Gen</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 2.5rem;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .auth-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="generate.html">Generate QR</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem; color: var(--secondary-color); border-color: var(--secondary-color);">Login</a>
+      <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="container auth-container gs-reveal">
+    <div class="glass-panel auth-card">
+      <div class="auth-header">
+        <h2>Welcome Back</h2>
+        <p class="text-muted">Login to manage your QR Codes</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email"><i class="fa-solid fa-envelope" style="color: var(--secondary-color);"></i> Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="admin@aiqr.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password"><i class="fa-solid fa-lock" style="color: var(--secondary-color);"></i> Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <div class="form-group" style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" id="forgot-pw" style="color: var(--secondary-color); text-decoration: none;">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          Login <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+      <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+        <p class="text-muted">Don't have an account? <a href="register.html" style="color: var(--secondary-color); font-weight: 600; text-decoration: none;">Sign Up</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container" style="padding: 0; margin-bottom: 0;">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+          <p>A fully functional, production-ready AI QR Code Generator. Create, track, and manage your dynamic links effortlessly.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
+            <li><a href="features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
+            <li><a href="pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
+            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Key Features</h3>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Real-time Analytics</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Dynamic QR Generation</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Custom Brand Colors</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 AI QR Code Generator Project. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      if (email && password.length >= 4) {
+        localStorage.setItem('aiqr_user', JSON.stringify({ email: email, loggedIn: true }));
+        showToast('Login successful! Redirecting...', 'success');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+      } else {
+        showToast('Please enter valid email and password (min 4 chars)', 'error');
+      }
+    });
+
+    document.getElementById('forgot-pw').addEventListener('click', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (email) {
+        showToast('Password reset link sent to ' + email, 'success');
+      } else {
+        showToast('Please enter your email first', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History - AI QR Gen</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="generate.html">Generate QR</a></li>
+      <li><a href="history.html" style="color: var(--secondary-color);">History</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Login</a>
+      <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="container gs-reveal">
+    <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <h2>Creation History</h2>
+        <p class="text-muted">Review your previously generated QR codes and links</p>
+      </div>
+      <button id="btn-clear-history" class="btn btn-outline" style="border-color: var(--risk-high); color: var(--risk-high);">
+        <i class="fa-solid fa-trash"></i> Clear History
+      </button>
+    </div>
+
+    <div class="glass-panel" style="padding: 1.5rem;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-muted);">Index</th>
+            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-muted);">Campaign Name</th>
+            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-muted);">Destination URL</th>
+            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-muted);">Scans</th>
+            <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: right; color: var(--text-muted);">Date / Time</th>
+          </tr>
+        </thead>
+        <tbody id="history-table-body">
+          <!-- Rows injected via JS -->
+        </tbody>
+      </table>
+      <div id="history-empty" style="text-align: center; padding: 3rem; color: var(--text-muted); display: none;">
+        <i class="fa-solid fa-clock-rotate-left" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+        <p>No scan history found.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container" style="padding: 0; margin-bottom: 0;">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+          <p>A fully functional, production-ready AI QR Code Generator. Create, track, and manage your dynamic links effortlessly.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
+            <li><a href="features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
+            <li><a href="pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
+            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Key Features</h3>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Real-time Analytics</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Dynamic QR Generation</li>
+            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Custom Brand Colors</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 AI QR Code Generator Project. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>
