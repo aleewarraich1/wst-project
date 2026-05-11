@@ -5,75 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Features - AI QR Gen</title>
   <link rel="stylesheet" href="../cssFile/globalStyles.css">
-  <link rel="stylesheet" href="../cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
   <canvas id="bg-canvas"></canvas>
 
-  <nav class="navbar">
-    <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="generate.html">Generate</a></li>
-      <li><a href="history.html">History</a></li>
-      <li><a href="pricing.html">Plans</a></li>
-      <li><a href="contact.html">Support</a></li>
-      <li><a href="login.html" class="btn btn-outline btn-sm">Login</a></li>
-      <li><a href="register.html" class="btn btn-primary btn-sm">Sign Up</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-    </div>
-  </nav>
+  <div id="navbar-placeholder"></div>
 
   <main class="container gs-reveal">
-    <div class="text-center mt-4">
-      <h1 class="fluid-h1 mb-2">Powerful Features</h1>
+
+    <div class="page-header">
+      <h1>Powerful Features</h1>
       <div class="section-divider"></div>
-      <p class="fluid-p muted-text max-w-700 m-auto">Everything you need to create, manage, and analyze dynamic QR codes for your business.</p>
+      <p>Everything you need to create, manage, and analyze dynamic QR codes for your business.</p>
     </div>
 
-    <div class="feature-grid">
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-blue-teal">
+    <div class="card-container">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-teal">
           <i class="fa-solid fa-image"></i>
         </div>
         <h3>QR with Logo</h3>
         <p>Embed your brand logo directly into QR codes using high error-correction technology. Scannable and beautiful.</p>
       </div>
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-purple-pink">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-purple">
           <i class="fa-solid fa-layer-group"></i>
         </div>
         <h3>Bulk Generation</h3>
         <p>Generate up to 50 QR codes at once by pasting a list of URLs. Download them all individually in one click.</p>
       </div>
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-orange-red">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-amber">
           <i class="fa-solid fa-chart-line"></i>
         </div>
         <h3>Deep Analytics</h3>
         <p>Track real-time scan data including total scans, active campaigns, and historical trends with Chart.js graphs.</p>
       </div>
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-green-teal">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-green">
           <i class="fa-solid fa-palette"></i>
         </div>
         <h3>Custom Branding</h3>
         <p>Choose any color for your QR code, select sizes from 150px to 400px, and create codes that match your identity.</p>
       </div>
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-blue-indigo">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-blue">
           <i class="fa-solid fa-moon"></i>
         </div>
-        <h3>Light & Dark Themes</h3>
+        <h3>Light &amp; Dark Themes</h3>
         <p>Toggle between beautiful dark and light modes. Your preference is saved locally and applied across all pages.</p>
       </div>
-      <div class="glass-panel feature-card">
-        <div class="feature-icon-wrap bg-gradient-red-orange">
+      <div class="glass-panel card">
+        <div class="feature-icon icon-rose">
           <i class="fa-solid fa-bell"></i>
         </div>
         <h3>Toast Notifications</h3>
@@ -84,52 +69,54 @@
     <!-- Showcase Section -->
     <div class="showcase gs-reveal">
       <div class="showcase-text">
-        <h2 class="fluid-h2 mb-4">Built for <span class="secondary-text">Speed & Scale</span></h2>
-        <p class="fluid-p muted-text mb-4">Whether you're creating a single QR code for a business card or generating hundreds for an event, AI QR Gen handles it instantly. Our engine runs entirely in your browser — no server uploads, no waiting.</p>
-        <a href="generate.html" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Try It Now</a>
+        <h2>Built for <span>Speed &amp; Scale</span></h2>
+        <p>Whether you're creating a single QR code for a business card or generating hundreds for an event, AI QR Gen handles it instantly. Our engine runs entirely in your browser — no server uploads, no waiting.</p>
+        <a href="generate.html" class="btn btn-primary">
+          <i class="fa-solid fa-rocket"></i> Try It Now
+        </a>
       </div>
-      <div class="showcase-visual glass-panel p-48">
-        <i class="fa-solid fa-bolt font-size-3rem secondary-text"></i>
-        <div class="mt-4 muted-text">Zero-latency generation</div>
+      <div class="glass-panel showcase-visual">
+        <i class="fa-solid fa-bolt"></i>
+        <p>Zero-latency generation</p>
       </div>
     </div>
+
   </main>
 
-  <footer class="main-footer">
-    <div class="container p-0 m-0">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
-          <p>A production-ready AI QR Code Generator with logo embedding, bulk generation, and real-time analytics.</p>
-        </div>
-        <div class="footer-section">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="../index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
-            <li><a href="features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
-            <li><a href="pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
-            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
-            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
-            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h3>Key Features</h3>
-          <ul>
-            <li><i class="fa-solid fa-circle-check success-text"></i> QR with Custom Logos</li>
-            <li><i class="fa-solid fa-circle-check success-text"></i> Bulk Generation</li>
-            <li><i class="fa-solid fa-circle-check success-text"></i> Light & Dark Themes</li>
-          </ul>
-        </div>
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+        <p>A production-ready AI QR Code Generator with logo embedding, bulk generation, and real-time analytics.</p>
       </div>
-      <div class="footer-bottom">&copy; 2026 AI QR Code Generator Project. All rights reserved.</div>
+      <div>
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="../index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="features.html"><i class="fa-solid fa-shapes"></i> Features</a></li>
+          <li><a href="pricing.html"><i class="fa-solid fa-tags"></i> Pricing</a></li>
+          <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+          <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate QR</a></li>
+          <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-headset"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Key Features</h2>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> QR with Custom Logos</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bulk Generation</li>
+          <li><i class="fa-solid fa-circle-check"></i> Light &amp; Dark Themes</li>
+        </ul>
+      </div>
     </div>
+    <p class="footer-bottom">&copy; 2026 AI QR Code Generator Project. All rights reserved.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="../js/animations.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../jsFile/navbar.js"></script>
+  <script src="../jsFile/animations.js"></script>
+  <script src="../jsFile/main.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // Global JS Logic
 document.addEventListener('DOMContentLoaded', () => {
   const loader = document.getElementById('global-loader');
-  
-  // Hide loader
+
+  // Hide loader on page load
   window.addEventListener('load', () => {
     setTimeout(() => {
       if (loader) {
@@ -12,11 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 400);
   });
 
-  // ───── Theme Toggle (Dark by default) ─────
+  // ───── Theme Toggle (dark default) ─────
   const themeToggleBtn = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('aiqr_theme');
 
-  // Apply saved theme (dark is default, no class needed)
   if (savedTheme === 'light') {
     document.body.classList.add('light-mode');
   }
@@ -25,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
-
       const isLight = document.body.classList.contains('light-mode');
       localStorage.setItem('aiqr_theme', isLight ? 'light' : 'dark');
       updateThemeIcon();
@@ -40,21 +38,21 @@ document.addEventListener('DOMContentLoaded', () => {
       : '<i class="fa-solid fa-moon"></i>';
   }
 
-  // Mobile menu functionality removed as per laptop-view requirement
-
-  // ───── Active nav link ─────
-  const navLinks = document.querySelectorAll('.nav-links a');
+  // ───── Active nav link (class-based, no inline styles) ─────
+  const navLinks = document.querySelectorAll('.nav-links a, nav ul a');
   const currentPath = window.location.pathname;
   navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href && currentPath.endsWith(href.replace('../', '').replace('./', ''))) {
-      link.style.color = 'var(--secondary-color)';
+    const linkHref = link.getAttribute('href');
+    if (!linkHref || linkHref === '#') return;
+    const normalized = linkHref.replace('../', '').replace('./', '');
+    if (currentPath.endsWith(normalized)) {
+      link.classList.add('active');
     }
   });
 });
 
 // ───── Toast Notification System ─────
-window.showToast = function(message, type = 'info') {
+window.showToast = function (message, type = 'info') {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
@@ -64,21 +62,20 @@ window.showToast = function(message, type = 'info') {
 
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-  
-  let iconClass = 'fa-solid fa-circle-info';
-  if (type === 'success') iconClass = 'fa-solid fa-circle-check';
-  if (type === 'error') iconClass = 'fa-solid fa-circle-xmark';
-  if (type === 'warning') iconClass = 'fa-solid fa-triangle-exclamation';
 
-  toast.innerHTML = `<i class="${iconClass}"></i> <span>${message}</span>`;
+  const iconMap = {
+    success: 'fa-solid fa-circle-check',
+    error:   'fa-solid fa-circle-xmark',
+    warning: 'fa-solid fa-triangle-exclamation',
+    info:    'fa-solid fa-circle-info'
+  };
+
+  toast.innerHTML = `<i class="${iconMap[type] || iconMap.info}"></i><span>${message}</span>`;
   container.appendChild(toast);
 
   setTimeout(() => toast.classList.add('show'), 10);
-
   setTimeout(() => {
     toast.classList.remove('show');
-    setTimeout(() => {
-      if (container.contains(toast)) container.removeChild(toast);
-    }, 400);
+    setTimeout(() => { if (container.contains(toast)) container.removeChild(toast); }, 400);
   }, 3000);
 };

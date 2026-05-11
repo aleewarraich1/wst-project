@@ -5,49 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing - AI QR Gen</title>
   <link rel="stylesheet" href="../cssFile/globalStyles.css">
-  <link rel="stylesheet" href="../cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
   <canvas id="bg-canvas"></canvas>
 
-  <nav class="navbar">
-    <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="generate.html">Generate</a></li>
-      <li><a href="history.html">History</a></li>
-      <li><a href="pricing.html" class="secondary-text">Plans</a></li>
-      <li><a href="contact.html">Support</a></li>
-      <li class="auth-nav-item"><a href="login.html" class="btn btn-outline btn-nav">Login</a></li>
-      <li><a href="register.html" class="btn btn-primary btn-nav">Sign Up</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-    </div>
-  </nav>
+  <div id="navbar-placeholder"></div>
 
   <main class="container gs-reveal">
-    <div class="text-center mt-4">
-      <h1 class="fluid-h1 mb-2">Simple, Transparent Pricing</h1>
-      <p class="fluid-p muted-text max-w-700 m-auto">Choose the plan that best fits your business needs. Upgrade, downgrade, or cancel at any time.</p>
+
+    <div class="page-header">
+      <h1>Simple, Transparent Pricing</h1>
+      <p>Choose the plan that best fits your business needs. Upgrade, downgrade, or cancel at any time.</p>
     </div>
 
-    <div class="pricing-grid">
+    <div class="card-container">
       <!-- Starter Plan -->
       <div class="glass-panel pricing-card">
         <h3>Starter</h3>
         <div class="price">$0<span>/mo</span></div>
-        <p class="muted-text">Perfect for individuals</p>
+        <p>Perfect for individuals</p>
         <ul class="pricing-features">
           <li><i class="fa-solid fa-check"></i> 5 Dynamic QR Codes</li>
           <li><i class="fa-solid fa-check"></i> Standard Analytics</li>
           <li><i class="fa-solid fa-check"></i> Basic Customization</li>
-          <li><i class="fa-solid fa-xmark danger-text"></i> API Access</li>
+          <li><i class="fa-solid fa-xmark"></i> API Access</li>
         </ul>
-        <a href="register.html" class="btn btn-outline w-full">Get Started</a>
+        <a href="register.html" class="btn btn-outline">Get Started</a>
       </div>
 
       <!-- Pro Plan -->
@@ -55,69 +40,67 @@
         <div class="price-badge">MOST POPULAR</div>
         <h3>Professional</h3>
         <div class="price">$29<span>/mo</span></div>
-        <p class="muted-text">Best for growing businesses</p>
+        <p>Best for growing businesses</p>
         <ul class="pricing-features">
           <li><i class="fa-solid fa-check"></i> Unlimited Dynamic Codes</li>
-          <li><i class="fa-solid fa-check"></i> Advanced Analytics & Exports</li>
-          <li><i class="fa-solid fa-check"></i> Full Branding & Logos</li>
+          <li><i class="fa-solid fa-check"></i> Advanced Analytics &amp; Exports</li>
+          <li><i class="fa-solid fa-check"></i> Full Branding &amp; Logos</li>
           <li><i class="fa-solid fa-check"></i> Priority Support</li>
         </ul>
-        <a href="register.html" class="btn btn-primary w-full">Start Free Trial</a>
+        <a href="register.html" class="btn btn-primary">Start Free Trial</a>
       </div>
 
       <!-- Enterprise Plan -->
       <div class="glass-panel pricing-card">
         <h3>Enterprise</h3>
         <div class="price">$99<span>/mo</span></div>
-        <p class="muted-text">For large-scale operations</p>
+        <p>For large-scale operations</p>
         <ul class="pricing-features">
           <li><i class="fa-solid fa-check"></i> Everything in Professional</li>
           <li><i class="fa-solid fa-check"></i> Full API Access</li>
           <li><i class="fa-solid fa-check"></i> Custom Domains</li>
           <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
         </ul>
-        <a href="contact.html" class="btn btn-outline w-full">Contact Sales</a>
+        <a href="contact.html" class="btn btn-outline">Contact Sales</a>
       </div>
     </div>
+
   </main>
 
-  <footer class="main-footer">
-    <div class="container p-0 m-0">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
-          <p>A fully functional, production-ready AI QR Code Generator. Create, track, and manage your dynamic links effortlessly.</p>
-        </div>
-        <div class="footer-section">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="../index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
-            <li><a href="features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
-            <li><a href="pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
-            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
-            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
-            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h3>Key Features</h3>
-          <ul>
-            <li><i class="fa-solid fa-check success-text"></i> Real-time Analytics</li>
-            <li><i class="fa-solid fa-check success-text"></i> Dynamic QR Generation</li>
-            <li><i class="fa-solid fa-check success-text"></i> Custom Brand Colors</li>
-          </ul>
-        </div>
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+        <p>A fully functional, production-ready AI QR Code Generator. Create, track, and manage your dynamic links effortlessly.</p>
       </div>
-      <div class="footer-bottom">
-        &copy; 2026 AI QR Code Generator Project. All rights reserved.
+      <div>
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="../index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="features.html"><i class="fa-solid fa-shapes"></i> Features</a></li>
+          <li><a href="pricing.html"><i class="fa-solid fa-tags"></i> Pricing</a></li>
+          <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+          <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate QR</a></li>
+          <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-headset"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Key Features</h2>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Real-time Analytics</li>
+          <li><i class="fa-solid fa-check"></i> Dynamic QR Generation</li>
+          <li><i class="fa-solid fa-check"></i> Custom Brand Colors</li>
+        </ul>
       </div>
     </div>
+    <p class="footer-bottom">&copy; 2026 AI QR Code Generator Project. All rights reserved.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="../js/animations.js"></script>
-  <script src="../js/main.js"></script>
+  <script src="../jsFile/navbar.js"></script>
+  <script src="../jsFile/animations.js"></script>
+  <script src="../jsFile/main.js"></script>
 </body>
 </html>

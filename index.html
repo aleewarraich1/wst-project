@@ -5,46 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI QR Gen | Next-Gen QR Code Engine</title>
   <link rel="stylesheet" href="./cssFile/globalStyles.css">
-  <link rel="stylesheet" href="./cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
   <canvas id="bg-canvas"></canvas>
 
-  <nav class="navbar">
-    <a href="index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="pages/dashboard.html">Dashboard</a></li>
-      <li><a href="pages/generate.html">Generate</a></li>
-      <li><a href="pages/history.html">History</a></li>
-      <li><a href="pages/pricing.html">Plans</a></li>
-      <li><a href="pages/contact.html">Support</a></li>
-      <li class="auth-nav-item"><a href="pages/login.html" class="btn btn-outline btn-nav">Login</a></li>
-      <li><a href="pages/register.html" class="btn btn-primary btn-nav">Sign Up</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-    </div>
-  </nav>
+  <div id="navbar-placeholder"></div>
 
-  <main class="container">
+  <main class="container gs-reveal">
+
     <!-- Hero Section -->
-    <section class="hero-flex gs-reveal">
+    <section class="hero-section">
       <div class="hero-content">
-        <h1 class="font-bold fluid-h1 mb-4">
+        <h1>
           Next-Generation <br>
-          <span class="brand-text">AI QR Code Engine</span>
+          <span>AI QR Code Engine</span>
         </h1>
-        <p class="mb-4 muted-text fluid-p">
-          Generate branded QR codes with embedded logos, create bulk campaigns, and track every scan with real-time analytics — all powered by AI.
+        <p>
+          Generate branded QR codes with embedded logos, create bulk campaigns,
+          and track every scan with real-time analytics — all powered by AI.
         </p>
-        <div class="flex gap-4 flex-wrap">
-          <a href="pages/generate.html" class="btn btn-primary btn-lg">
+        <div class="hero-actions">
+          <a href="pages/generate.html" class="btn btn-primary">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Start Generating
           </a>
-          <a href="pages/features.html" class="btn btn-outline btn-lg">
+          <a href="pages/features.html" class="btn btn-outline">
             <i class="fa-solid fa-shapes"></i> Explore Features
           </a>
         </div>
@@ -53,9 +39,9 @@
         <div class="glass-panel qr-mock">
           <div class="glow-ring"></div>
           <i class="fa-solid fa-qrcode"></i>
-          <div class="text-center mt-2 muted-text text-sm">
-            <i class="fa-solid fa-shield-halved success-text"></i> Ready to create
-          </div>
+          <p>
+            <i class="fa-solid fa-shield-halved"></i> Ready to create
+          </p>
         </div>
       </div>
     </section>
@@ -64,43 +50,43 @@
     <section class="stats-strip gs-reveal">
       <div class="glass-panel stat-item">
         <div class="stat-number">1.2M+</div>
-        <div class="muted-text mt-2">QR Codes Generated</div>
+        <p>QR Codes Generated</p>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">34K+</div>
-        <div class="muted-text mt-2">Active Campaigns</div>
+        <p>Active Campaigns</p>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">99.9%</div>
-        <div class="muted-text mt-2">Uptime Guarantee</div>
+        <p>Uptime Guarantee</p>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">150+</div>
-        <div class="muted-text mt-2">Countries Reached</div>
+        <p>Countries Reached</p>
       </div>
     </section>
 
     <!-- How It Works -->
     <section class="how-section gs-reveal">
       <div class="text-center">
-        <h2 class="fluid-h2 mb-2">How It Works</h2>
+        <h2>How It Works</h2>
         <div class="section-divider"></div>
-        <p class="muted-text m-auto">Create professional, branded QR codes in three simple steps.</p>
+        <p>Create professional, branded QR codes in three simple steps.</p>
       </div>
       <div class="how-grid">
         <div class="glass-panel how-card">
           <div class="how-number">1</div>
-          <h3><i class="fa-solid fa-keyboard secondary-text"></i> Enter Your Data</h3>
+          <h3><i class="fa-solid fa-keyboard"></i> Enter Your Data</h3>
           <p>Paste a URL, write text, or upload a CSV for bulk generation. Our engine handles any content type.</p>
         </div>
         <div class="glass-panel how-card">
           <div class="how-number">2</div>
-          <h3><i class="fa-solid fa-palette primary-text"></i> Customize Design</h3>
+          <h3><i class="fa-solid fa-palette"></i> Customize Design</h3>
           <p>Choose your brand colors, upload your logo, and select the perfect size for print or digital use.</p>
         </div>
         <div class="glass-panel how-card">
           <div class="how-number">3</div>
-          <h3><i class="fa-solid fa-rocket accent-text"></i> Deploy & Track</h3>
+          <h3><i class="fa-solid fa-rocket"></i> Deploy &amp; Track</h3>
           <p>Download your QR code, share it anywhere, and watch scan analytics roll in on your live dashboard.</p>
         </div>
       </div>
@@ -110,53 +96,53 @@
     <section class="glass-panel cta-banner gs-reveal">
       <h2>Ready to Create Your First QR Code?</h2>
       <p>Join thousands of businesses who trust AI QR Gen for their campaigns. No credit card required.</p>
-      <div class="flex gap-4 justify-center flex-wrap">
-        <a href="pages/register.html" class="btn btn-primary btn-lg">
+      <div class="cta-actions">
+        <a href="pages/register.html" class="btn btn-primary">
           <i class="fa-solid fa-user-plus"></i> Create Free Account
         </a>
-        <a href="pages/pricing.html" class="btn btn-outline btn-lg">
+        <a href="pages/pricing.html" class="btn btn-outline">
           <i class="fa-solid fa-tags"></i> View Pricing
         </a>
       </div>
     </section>
+
   </main>
 
-  <footer class="main-footer">
-    <div class="container p-0 m-0">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
-          <p>A production-ready AI QR Code Generator. Create single codes, add logos, bulk-generate, and track every scan.</p>
-        </div>
-        <div class="footer-section">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
-            <li><a href="pages/features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
-            <li><a href="pages/pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
-            <li><a href="pages/dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
-            <li><a href="pages/generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
-            <li><a href="pages/history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
-            <li><a href="pages/contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h3>Key Features</h3>
-          <ul>
-            <li><i class="fa-solid fa-circle-check success-text"></i> QR with Custom Logos</li>
-            <li><i class="fa-solid fa-circle-check success-text"></i> Bulk Generation (50+ at once)</li>
-            <li><i class="fa-solid fa-circle-check success-text"></i> Real-time Scan Analytics</li>
-            <li><i class="fa-solid fa-circle-check success-text"></i> Light & Dark Themes</li>
-          </ul>
-        </div>
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
+        <p>A production-ready AI QR Code Generator. Create single codes, add logos, bulk-generate, and track every scan.</p>
       </div>
-      <div class="footer-bottom">&copy; 2026 AI QR Code Generator Project. All rights reserved.</div>
+      <div>
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="pages/features.html"><i class="fa-solid fa-shapes"></i> Features</a></li>
+          <li><a href="pages/pricing.html"><i class="fa-solid fa-tags"></i> Pricing</a></li>
+          <li><a href="pages/dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+          <li><a href="pages/generate.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate QR</a></li>
+          <li><a href="pages/history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+          <li><a href="pages/contact.html"><i class="fa-solid fa-headset"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Key Features</h2>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> QR with Custom Logos</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bulk Generation (50+ at once)</li>
+          <li><i class="fa-solid fa-circle-check"></i> Real-time Scan Analytics</li>
+          <li><i class="fa-solid fa-circle-check"></i> Light &amp; Dark Themes</li>
+        </ul>
+      </div>
     </div>
+    <p class="footer-bottom">&copy; 2026 AI QR Code Generator Project. All rights reserved.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="./js/animations.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="./jsFile/navbar.js"></script>
+  <script src="./jsFile/animations.js"></script>
+  <script src="./jsFile/main.js"></script>
 </body>
 </html>
