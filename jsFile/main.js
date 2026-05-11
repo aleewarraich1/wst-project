@@ -27,6 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const isLight = document.body.classList.contains('light-mode');
       localStorage.setItem('aiqr_theme', isLight ? 'light' : 'dark');
       updateThemeIcon();
+      // Dispatch event for other scripts (like charts) to update
+      document.dispatchEvent(new CustomEvent('themeChanged', { detail: { isLight } }));
     });
   }
 
