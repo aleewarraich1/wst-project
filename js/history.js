@@ -9,9 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
     tbody.innerHTML = '';
 
     if (history.length === 0) {
-      emptyState.style.display = 'block';
+      emptyState.classList.add('display-block');
+      emptyState.classList.remove('display-none');
     } else {
-      emptyState.style.display = 'none';
+      emptyState.classList.add('display-none');
+      emptyState.classList.remove('display-block');
       
       history.forEach((item, index) => {
         const tr = document.createElement('tr');
@@ -21,11 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const scans = item.scans || Math.floor(Math.random() * 500); // Simulated scans
 
         tr.innerHTML = `
-          <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);">${history.length - index}</td>
-          <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);"><strong>${campaign}</strong></td>
-          <td style="padding: 1rem; border-bottom: 1px solid var(--border-color); font-family: monospace; color: var(--secondary-color);">${shortData}</td>
-          <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);"><span class="badge badge-med">${scans} Scans</span></td>
-          <td style="padding: 1rem; border-bottom: 1px solid var(--border-color); text-align: right; color: var(--text-muted); font-size: 0.9rem;">${item.date}</td>
+          <td class="p-16 border-b">${history.length - index}</td>
+          <td class="p-16 border-b"><strong>${campaign}</strong></td>
+          <td class="p-16 border-b font-mono secondary-text">${shortData}</td>
+          <td class="p-16 border-b"><span class="badge badge-med">${scans} Scans</span></td>
+          <td class="p-16 border-b text-right muted-text text-sm">${item.date}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -49,19 +51,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!confirmPending) {
         confirmPending = true;
         btnClear.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Click Again to Confirm';
-        btnClear.style.background = 'rgba(239, 68, 68, 0.15)';
+        btnClear.classList.add('bg-muted-alpha');
         showToast('Click the button again to confirm deletion', 'warning');
         setTimeout(() => {
           confirmPending = false;
           btnClear.innerHTML = '<i class="fa-solid fa-trash"></i> Clear History';
-          btnClear.style.background = '';
+          btnClear.classList.remove('bg-muted-alpha');
         }, 3000);
       } else {
         localStorage.removeItem('smartqr_history');
         renderHistory();
         confirmPending = false;
         btnClear.innerHTML = '<i class="fa-solid fa-trash"></i> Clear History';
-        btnClear.style.background = '';
+        btnClear.classList.remove('bg-muted-alpha');
         showToast('History cleared successfully!', 'success');
       }
     });

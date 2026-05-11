@@ -5,80 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - AI QR Gen</title>
   <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <link rel="stylesheet" href="../cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .dashboard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-    .stat-card {
-      padding: 1.5rem;
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-    }
-    .stat-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(109, 40, 217, 0.3);
-    }
-    .stat-icon {
-      font-size: 2.5rem;
-      color: var(--secondary-color);
-    }
-    .chart-container {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      width: 100%;
-      height: 400px;
-    }
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.5rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th, td {
-      padding: 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border-color);
-    }
-    th {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .alert-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.75rem;
-      background: rgba(239, 68, 68, 0.1);
-      border-left: 4px solid var(--accent-color);
-      margin-bottom: 0.75rem;
-      border-radius: 4px;
-    }
-    .alert-item i {
-      color: var(--accent-color);
-    }
-  </style>
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
@@ -88,139 +16,175 @@
     <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
-      <li><a href="features.html">Features</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="dashboard.html" style="color: var(--secondary-color);">Dashboard</a></li>
-      <li><a href="generate.html">Generate QR</a></li>
+      <li><a href="dashboard.html" class="secondary-text">Dashboard</a></li>
+      <li><a href="generate.html">Generate</a></li>
       <li><a href="history.html">History</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="pricing.html">Plans</a></li>
+      <li><a href="contact.html">Support</a></li>
+      <li class="auth-nav-item"><a href="login.html" class="btn btn-outline btn-nav">Login</a></li>
+      <li><a href="register.html" class="btn btn-primary btn-nav">Sign Up</a></li>
     </ul>
     <div class="nav-actions">
       <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-      <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Login</a>
-      <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
     </div>
   </nav>
 
   <main class="container gs-reveal">
     <div class="dashboard-header">
-      <h2>QR Campaigns Dashboard</h2>
-      <button class="btn btn-primary" id="btn-export"><i class="fa-solid fa-download"></i> Export Analytics</button>
+      <div class="flex items-center gap-4">
+        <h2 class="fluid-h2">Dashboard</h2>
+        <div class="badge badge-low">Pro Plan Active</div>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-outline" onclick="showToast('Refreshing data...', 'info')"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        <button class="btn btn-primary" id="btn-export"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+      </div>
     </div>
 
-    <!-- 4 Cards -->
-    <div class="grid grid-cols-4 gap-6 mb-4">
-      <div class="glass-panel stat-card" onclick="showToast('Loading all 1,245 QR Codes...', 'info')">
-        <i class="fa-solid fa-qrcode stat-icon" style="color: #3b82f6;"></i>
+    <!-- Quick Actions Panel -->
+    <div class="glass-panel p-24 mb-6">
+      <h3 class="mb-4"><i class="fa-solid fa-bolt secondary-text"></i> Quick Actions</h3>
+      <div class="quick-actions-grid">
+        <button class="action-btn" onclick="window.location.href='generate.html'">
+          <i class="fa-solid fa-plus"></i>
+          <span>Single QR</span>
+        </button>
+        <button class="action-btn" onclick="window.location.href='generate.html?mode=bulk'">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Bulk Generate</span>
+        </button>
+        <button class="action-btn" onclick="window.location.href='history.html'">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>View History</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Opening API Settings...', 'info')">
+          <i class="fa-solid fa-key"></i>
+          <span>API Access</span>
+        </button>
+        <button class="action-btn" onclick="window.location.href='pricing.html'">
+          <i class="fa-solid fa-arrow-up-right-dots"></i>
+          <span>Upgrade Plan</span>
+        </button>
+        <button class="action-btn" onclick="window.location.href='contact.html'">
+          <i class="fa-solid fa-headset"></i>
+          <span>Contact Help</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Opening Profile...', 'info')">
+          <i class="fa-solid fa-user-gear"></i>
+          <span>Account</span>
+        </button>
+        <button class="action-btn danger-text" onclick="showToast('Logging out...', 'warning')">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Stats Cards -->
+    <div class="grid grid-cols-4 gap-6 mb-6">
+      <div class="glass-panel stat-card">
+        <i class="fa-solid fa-qrcode stat-icon primary-text"></i>
         <h3>Total QR Codes</h3>
-        <p class="text-muted">1,245 Generated</p>
+        <p class="muted-text" id="stat-total-qr">0 Generated</p>
       </div>
       
-      <div class="glass-panel stat-card" onclick="window.location.href='generate.html'">
-        <i class="fa-solid fa-wand-magic-sparkles stat-icon" style="color: #10b981;"></i>
-        <h3>Create New QR</h3>
-        <p class="text-muted">Design a custom QR</p>
+      <div class="glass-panel stat-card">
+        <i class="fa-solid fa-eye stat-icon success-text"></i>
+        <h3>Active Links</h3>
+        <p class="muted-text" id="stat-active-campaigns">0 Active</p>
       </div>
 
-      <div class="glass-panel stat-card" onclick="showToast('Fetching active campaign data...', 'info')">
-        <i class="fa-solid fa-chart-line stat-icon" style="color: #f59e0b;"></i>
-        <h3>Active Campaigns</h3>
-        <p class="text-muted">14 Currently Active</p>
-      </div>
-
-      <div class="glass-panel stat-card" onclick="showToast('Exporting scan analytics...', 'success')">
-        <i class="fa-solid fa-mobile-screen-button stat-icon" style="color: #ef4444;"></i>
+      <div class="glass-panel stat-card">
+        <i class="fa-solid fa-chart-line stat-icon warning-text"></i>
         <h3>Total Scans</h3>
-        <p class="text-muted">34.2K All-Time Scans</p>
+        <p class="muted-text" id="stat-total-scans">0 All-Time</p>
+      </div>
+
+      <div class="glass-panel stat-card">
+        <i class="fa-solid fa-users stat-icon danger-text"></i>
+        <h3>Audience Reach</h3>
+        <p class="muted-text">0 Countries</p>
       </div>
     </div>
 
     <!-- Chart Area -->
-    <div class="glass-panel chart-container">
-      <h3 class="mb-2">QR Code Scan Analytics Overview</h3>
+    <div class="glass-panel chart-container mb-6">
+      <div class="panel-header">
+        <h3>Performance Overview</h3>
+        <select class="form-control text-sm w-auto p-tight">
+          <option>Last 7 Days</option>
+          <option>Last 30 Days</option>
+          <option>This Year</option>
+        </select>
+      </div>
       <canvas id="stockChart"></canvas>
     </div>
 
     <!-- Enhanced Features -->
     <div class="dashboard-grid mb-4">
       <!-- Recent Scans / QR Activity -->
-      <div class="glass-panel" style="padding: 1.5rem;">
+      <div class="glass-panel p-24">
         <div class="panel-header">
-          <h3>Recent QR Scans & Activity</h3>
-          <a href="history.html" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">View All</a>
+          <h3>Recent QR Activity</h3>
+          <a href="history.html" class="secondary-text no-decoration text-sm">View All</a>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Campaign Name</th>
-              <th>Action</th>
-              <th>Time</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Summer Promo 2026</td>
-              <td><span style="color: #10b981;"><i class="fa-solid fa-mobile-screen"></i> Scanned (iOS)</span></td>
-              <td>2 mins ago</td>
-              <td>Success</td>
-            </tr>
-            <tr>
-              <td>Tech Expo Booth 4</td>
-              <td><span style="color: #f59e0b;"><i class="fa-solid fa-pen-to-square"></i> Link Updated</span></td>
-              <td>15 mins ago</td>
-              <td>Live</td>
-            </tr>
-            <tr>
-              <td>Flash Sale Friday</td>
-              <td><span style="color: #ef4444;"><i class="fa-solid fa-pause"></i> Paused</span></td>
-              <td>1 hour ago</td>
-              <td>Offline</td>
-            </tr>
-            <tr>
-              <td>Welcome Poster</td>
-              <td><span style="color: #3b82f6;"><i class="fa-solid fa-qrcode"></i> QR Generated</span></td>
-              <td>3 hours ago</td>
-              <td>Success</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table id="recent-activity-table">
+            <thead>
+              <tr>
+                <th>Campaign Name</th>
+                <th>Action</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic content -->
+              <tr>
+                <td colspan="4" class="text-center muted-text">Loading activity...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- System Alerts -->
-      <div class="glass-panel" style="padding: 1.5rem;">
+      <div class="glass-panel p-24">
         <div class="panel-header">
-          <h3>System Alerts</h3>
-          <span style="background: var(--accent-color); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">3 Action Required</span>
+          <h3>Notifications</h3>
+          <span class="badge badge-high" id="alert-badge">3 New</span>
         </div>
-        <div class="alert-item">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <div>
-            <strong>API Quota Warning</strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">You have reached 90% of your daily limit.</div>
+        <div id="alerts-container">
+          <div class="alert-item">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>API Quota Warning</strong>
+              <div class="text-xs muted-text">You have reached 90% of your daily limit.</div>
+            </div>
+          </div>
+          <div class="alert-item alert-warning">
+            <i class="fa-solid fa-bell"></i>
+            <div>
+              <strong>Campaign Expiring</strong>
+              <div class="text-xs muted-text">"Winter Sale" QR link expires in 2 days.</div>
+            </div>
+          </div>
+          <div class="alert-item">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>Broken Link Detected</strong>
+              <div class="text-xs muted-text">QR Code #142 destination returns 404.</div>
+            </div>
           </div>
         </div>
-        <div class="alert-item" style="background: rgba(245, 158, 11, 0.1); border-left-color: #f59e0b;">
-          <i class="fa-solid fa-bell" style="color: #f59e0b;"></i>
-          <div>
-            <strong>Campaign Expiring</strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">"Winter Sale" QR link expires in 2 days.</div>
-          </div>
-        </div>
-        <div class="alert-item">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <div>
-            <strong>Broken Link Detected</strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">QR Code #142 destination returns 404.</div>
-          </div>
-        </div>
-        <button class="btn btn-outline" id="btn-dismiss-alerts" style="width: 100%; margin-top: 1rem;">View All Notifications</button>
+        <button class="btn btn-outline w-full mt-4" id="btn-dismiss-alerts">Clear All Notifications</button>
       </div>
     </div>
+
   </main>
 
   <footer class="main-footer">
-    <div class="container" style="padding: 0; margin-bottom: 0;">
+    <div class="container p-0 m-0">
       <div class="footer-content">
         <div class="footer-section">
           <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
@@ -229,21 +193,21 @@
         <div class="footer-section">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="../index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
-            <li><a href="features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
-            <li><a href="pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
-            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
-            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
-            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
+            <li><a href="features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
+            <li><a href="pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
+            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
           </ul>
         </div>
         <div class="footer-section">
           <h3>Key Features</h3>
           <ul>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Real-time Analytics</li>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Dynamic QR Generation</li>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Custom Brand Colors</li>
+            <li><i class="fa-solid fa-check success-text"></i> Real-time Analytics</li>
+            <li><i class="fa-solid fa-check success-text"></i> Dynamic QR Generation</li>
+            <li><i class="fa-solid fa-check success-text"></i> Custom Brand Colors</li>
           </ul>
         </div>
       </div>

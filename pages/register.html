@@ -5,28 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register - AI QR Gen</title>
   <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <link rel="stylesheet" href="../cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .auth-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: calc(100vh - 80px);
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 520px;
-      padding: 2.5rem;
-    }
-    .auth-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    .auth-header h2 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-  </style>
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
@@ -36,17 +16,16 @@
     <a href="../index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
-      <li><a href="features.html">Features</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="generate.html">Generate QR</a></li>
+      <li><a href="generate.html">Generate</a></li>
       <li><a href="history.html">History</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="pricing.html">Plans</a></li>
+      <li><a href="contact.html">Support</a></li>
+      <li><a href="login.html" class="btn btn-outline btn-sm">Login</a></li>
+      <li><a href="register.html" class="btn btn-primary btn-sm secondary-text">Sign Up</a></li>
     </ul>
     <div class="nav-actions">
       <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-      <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Login</a>
-      <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
     </div>
   </nav>
 
@@ -54,33 +33,33 @@
     <div class="glass-panel auth-card">
       <div class="auth-header">
         <h2>Create Account</h2>
-        <p class="text-muted">Join the next-gen QR ecosystem</p>
+        <p class="muted-text">Join the next-gen QR ecosystem</p>
       </div>
       <form id="register-form">
         <div class="form-group">
-          <label for="name"><i class="fa-solid fa-user" style="color: var(--secondary-color);"></i> Full Name</label>
+          <label for="name"><i class="fa-solid fa-user secondary-text"></i> Full Name</label>
           <input type="text" id="name" class="form-control" placeholder="John Doe" required>
         </div>
         <div class="form-group">
-          <label for="email"><i class="fa-solid fa-envelope" style="color: var(--secondary-color);"></i> Email Address</label>
+          <label for="email"><i class="fa-solid fa-envelope secondary-text"></i> Email Address</label>
           <input type="email" id="email" class="form-control" placeholder="admin@aiqr.com" required>
         </div>
         <div class="form-group">
-          <label for="password"><i class="fa-solid fa-lock" style="color: var(--secondary-color);"></i> Password</label>
+          <label for="password"><i class="fa-solid fa-lock secondary-text"></i> Password</label>
           <input type="password" id="password" class="form-control" placeholder="••••••••" required minlength="6">
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+        <button type="submit" class="btn btn-primary w-full mt-4">
           <i class="fa-solid fa-user-plus"></i> Sign Up
         </button>
       </form>
-      <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
-        <p class="text-muted">Already have an account? <a href="login.html" style="color: var(--secondary-color); font-weight: 600; text-decoration: none;">Login</a></p>
+      <div class="text-center mt-4 text-sm">
+        <p class="muted-text">Already have an account? <a href="login.html" class="secondary-text font-bold no-decoration">Login</a></p>
       </div>
     </div>
   </main>
 
   <footer class="main-footer">
-    <div class="container" style="padding: 0; margin-bottom: 0;">
+    <div class="container p-0 m-0">
       <div class="footer-content">
         <div class="footer-section">
           <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
@@ -89,21 +68,21 @@
         <div class="footer-section">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="../index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
-            <li><a href="features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
-            <li><a href="pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
-            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
-            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
-            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
-            <li><a href="contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+            <li><a href="../index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
+            <li><a href="features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
+            <li><a href="pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
+            <li><a href="generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
+            <li><a href="history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
           </ul>
         </div>
         <div class="footer-section">
           <h3>Key Features</h3>
           <ul>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Real-time Analytics</li>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Dynamic QR Generation</li>
-            <li><i class="fa-solid fa-check" style="color: var(--risk-low);"></i> Custom Brand Colors</li>
+            <li><i class="fa-solid fa-check success-text"></i> Real-time Analytics</li>
+            <li><i class="fa-solid fa-check success-text"></i> Dynamic QR Generation</li>
+            <li><i class="fa-solid fa-check success-text"></i> Custom Brand Colors</li>
           </ul>
         </div>
       </div>

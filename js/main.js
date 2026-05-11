@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
       : '<i class="fa-solid fa-moon"></i>';
   }
 
+  // Mobile menu functionality removed as per laptop-view requirement
+
   // ───── Active nav link ─────
   const navLinks = document.querySelectorAll('.nav-links a');
   const currentPath = window.location.pathname;

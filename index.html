@@ -5,34 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI QR Gen | Next-Gen QR Code Engine</title>
   <link rel="stylesheet" href="./cssFile/globalStyles.css">
+  <link rel="stylesheet" href="./cssFile/components.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .hero-flex { display: flex; align-items: center; justify-content: space-between; gap: 3rem; min-height: 80vh; }
-    .hero-visual { flex-shrink: 0; }
-    .hero-visual .qr-mock { position: relative; padding: 2.5rem; }
-    .hero-visual .qr-mock i { font-size: 9rem; color: var(--secondary-color); }
-    .glow-ring { position: absolute; inset: -10px; border-radius: 20px; border: 2px solid var(--secondary-color); opacity: 0.3; animation: pulse-ring 2s infinite; }
-    @keyframes pulse-ring { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.05); opacity: 0.6; } }
-    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0; }
-    .stats-strip .stat-item { text-align: center; padding: 1.5rem 1rem; }
-    .how-section { margin: 4rem 0; }
-    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
-    .how-card { padding: 2rem; text-align: center; transition: transform 0.3s ease; }
-    .how-card:hover { transform: translateY(-8px); }
-    .how-number { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--brand-gradient); color: white; font-weight: 700; font-size: 1.3rem; margin-bottom: 1rem; }
-    .how-card h3 { margin-bottom: 0.75rem; }
-    .how-card p { color: var(--text-muted); line-height: 1.6; }
-    .cta-banner { text-align: center; padding: 4rem 2rem; margin: 3rem 0; }
-    .cta-banner h2 { font-size: 2.2rem; margin-bottom: 1rem; }
-    .cta-banner p { color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; font-size: 1.1rem; }
-    @media (max-width: 768px) {
-      .hero-flex { flex-direction: column; text-align: center; }
-      .stats-strip, .how-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 500px) {
-      .stats-strip { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
   <div class="loader-wrapper" id="global-loader"><div class="loader"></div></div>
@@ -42,32 +16,31 @@
     <a href="index.html" class="brand-logo"><i class="fa-solid fa-qrcode"></i> AI QR Gen</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="pages/features.html">Features</a></li>
-      <li><a href="pages/pricing.html">Pricing</a></li>
       <li><a href="pages/dashboard.html">Dashboard</a></li>
-      <li><a href="pages/generate.html">Generate QR</a></li>
+      <li><a href="pages/generate.html">Generate</a></li>
       <li><a href="pages/history.html">History</a></li>
-      <li><a href="pages/contact.html">Contact</a></li>
+      <li><a href="pages/pricing.html">Plans</a></li>
+      <li><a href="pages/contact.html">Support</a></li>
+      <li class="auth-nav-item"><a href="pages/login.html" class="btn btn-outline btn-nav">Login</a></li>
+      <li><a href="pages/register.html" class="btn btn-primary btn-nav">Sign Up</a></li>
     </ul>
     <div class="nav-actions">
       <button id="theme-toggle" class="btn btn-outline"><i class="fa-solid fa-moon"></i></button>
-      <a href="pages/login.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">Login</a>
-      <a href="pages/register.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
     </div>
   </nav>
 
   <main class="container">
     <!-- Hero Section -->
     <section class="hero-flex gs-reveal">
-      <div class="hero-content" style="max-width: 600px;">
-        <h1 style="font-size: 3.2rem; line-height: 1.2; margin-bottom: 1.5rem;">
+      <div class="hero-content">
+        <h1 class="font-bold fluid-h1 mb-4">
           Next-Generation <br>
-          <span style="background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI QR Code Engine</span>
+          <span class="brand-text">AI QR Code Engine</span>
         </h1>
-        <p class="mb-4" style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.7;">
+        <p class="mb-4 muted-text fluid-p">
           Generate branded QR codes with embedded logos, create bulk campaigns, and track every scan with real-time analytics — all powered by AI.
         </p>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div class="flex gap-4 flex-wrap">
           <a href="pages/generate.html" class="btn btn-primary btn-lg">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Start Generating
           </a>
@@ -80,8 +53,8 @@
         <div class="glass-panel qr-mock">
           <div class="glow-ring"></div>
           <i class="fa-solid fa-qrcode"></i>
-          <div style="text-align: center; margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">
-            <i class="fa-solid fa-shield-halved" style="color: var(--risk-low);"></i> Ready to create
+          <div class="text-center mt-2 muted-text text-sm">
+            <i class="fa-solid fa-shield-halved success-text"></i> Ready to create
           </div>
         </div>
       </div>
@@ -91,43 +64,43 @@
     <section class="stats-strip gs-reveal">
       <div class="glass-panel stat-item">
         <div class="stat-number">1.2M+</div>
-        <div class="text-muted" style="margin-top:0.25rem;">QR Codes Generated</div>
+        <div class="muted-text mt-2">QR Codes Generated</div>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">34K+</div>
-        <div class="text-muted" style="margin-top:0.25rem;">Active Campaigns</div>
+        <div class="muted-text mt-2">Active Campaigns</div>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">99.9%</div>
-        <div class="text-muted" style="margin-top:0.25rem;">Uptime Guarantee</div>
+        <div class="muted-text mt-2">Uptime Guarantee</div>
       </div>
       <div class="glass-panel stat-item">
         <div class="stat-number">150+</div>
-        <div class="text-muted" style="margin-top:0.25rem;">Countries Reached</div>
+        <div class="muted-text mt-2">Countries Reached</div>
       </div>
     </section>
 
     <!-- How It Works -->
     <section class="how-section gs-reveal">
       <div class="text-center">
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">How It Works</h2>
+        <h2 class="fluid-h2 mb-2">How It Works</h2>
         <div class="section-divider"></div>
-        <p class="text-muted" style="max-width: 600px; margin: 0 auto;">Create professional, branded QR codes in three simple steps.</p>
+        <p class="muted-text m-auto">Create professional, branded QR codes in three simple steps.</p>
       </div>
       <div class="how-grid">
         <div class="glass-panel how-card">
           <div class="how-number">1</div>
-          <h3><i class="fa-solid fa-keyboard" style="color: var(--secondary-color);"></i> Enter Your Data</h3>
+          <h3><i class="fa-solid fa-keyboard secondary-text"></i> Enter Your Data</h3>
           <p>Paste a URL, write text, or upload a CSV for bulk generation. Our engine handles any content type.</p>
         </div>
         <div class="glass-panel how-card">
           <div class="how-number">2</div>
-          <h3><i class="fa-solid fa-palette" style="color: var(--primary-color);"></i> Customize Design</h3>
+          <h3><i class="fa-solid fa-palette primary-text"></i> Customize Design</h3>
           <p>Choose your brand colors, upload your logo, and select the perfect size for print or digital use.</p>
         </div>
         <div class="glass-panel how-card">
           <div class="how-number">3</div>
-          <h3><i class="fa-solid fa-rocket" style="color: var(--accent-color);"></i> Deploy & Track</h3>
+          <h3><i class="fa-solid fa-rocket accent-text"></i> Deploy & Track</h3>
           <p>Download your QR code, share it anywhere, and watch scan analytics roll in on your live dashboard.</p>
         </div>
       </div>
@@ -137,7 +110,7 @@
     <section class="glass-panel cta-banner gs-reveal">
       <h2>Ready to Create Your First QR Code?</h2>
       <p>Join thousands of businesses who trust AI QR Gen for their campaigns. No credit card required.</p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <div class="flex gap-4 justify-center flex-wrap">
         <a href="pages/register.html" class="btn btn-primary btn-lg">
           <i class="fa-solid fa-user-plus"></i> Create Free Account
         </a>
@@ -149,7 +122,7 @@
   </main>
 
   <footer class="main-footer">
-    <div class="container" style="padding: 0; margin-bottom: 0;">
+    <div class="container p-0 m-0">
       <div class="footer-content">
         <div class="footer-section">
           <h3><i class="fa-solid fa-qrcode"></i> AI QR Gen</h3>
@@ -158,22 +131,22 @@
         <div class="footer-section">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="index.html"><i class="fa-solid fa-house" style="width:16px;"></i> Home</a></li>
-            <li><a href="pages/features.html"><i class="fa-solid fa-shapes" style="width:16px;"></i> Features</a></li>
-            <li><a href="pages/pricing.html"><i class="fa-solid fa-tags" style="width:16px;"></i> Pricing</a></li>
-            <li><a href="pages/dashboard.html"><i class="fa-solid fa-chart-pie" style="width:16px;"></i> Dashboard</a></li>
-            <li><a href="pages/generate.html"><i class="fa-solid fa-wand-magic-sparkles" style="width:16px;"></i> Generate QR</a></li>
-            <li><a href="pages/history.html"><i class="fa-solid fa-clock-rotate-left" style="width:16px;"></i> History</a></li>
-            <li><a href="pages/contact.html"><i class="fa-solid fa-headset" style="width:16px;"></i> Contact</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-house w-16"></i> Home</a></li>
+            <li><a href="pages/features.html"><i class="fa-solid fa-shapes w-16"></i> Features</a></li>
+            <li><a href="pages/pricing.html"><i class="fa-solid fa-tags w-16"></i> Pricing</a></li>
+            <li><a href="pages/dashboard.html"><i class="fa-solid fa-chart-pie w-16"></i> Dashboard</a></li>
+            <li><a href="pages/generate.html"><i class="fa-solid fa-wand-magic-sparkles w-16"></i> Generate QR</a></li>
+            <li><a href="pages/history.html"><i class="fa-solid fa-clock-rotate-left w-16"></i> History</a></li>
+            <li><a href="pages/contact.html"><i class="fa-solid fa-headset w-16"></i> Contact</a></li>
           </ul>
         </div>
         <div class="footer-section">
           <h3>Key Features</h3>
           <ul>
-            <li><i class="fa-solid fa-circle-check" style="color: var(--risk-low);"></i> QR with Custom Logos</li>
-            <li><i class="fa-solid fa-circle-check" style="color: var(--risk-low);"></i> Bulk Generation (50+ at once)</li>
-            <li><i class="fa-solid fa-circle-check" style="color: var(--risk-low);"></i> Real-time Scan Analytics</li>
-            <li><i class="fa-solid fa-circle-check" style="color: var(--risk-low);"></i> Light & Dark Themes</li>
+            <li><i class="fa-solid fa-circle-check success-text"></i> QR with Custom Logos</li>
+            <li><i class="fa-solid fa-circle-check success-text"></i> Bulk Generation (50+ at once)</li>
+            <li><i class="fa-solid fa-circle-check success-text"></i> Real-time Scan Analytics</li>
+            <li><i class="fa-solid fa-circle-check success-text"></i> Light & Dark Themes</li>
           </ul>
         </div>
       </div>
